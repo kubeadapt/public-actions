@@ -1,27 +1,24 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "configMigration": true,
   "extends": [
     "config:recommended",
     ":semanticCommits",
-    ":dependencyDashboard"
+    ":dependencyDashboard",
+    "helpers:pinGitHubActionDigests"
   ],
   "timezone": "Europe/Istanbul",
   "prHourlyLimit": 2,
   "rebaseWhen": "behind-base-branch",
-  "gitIgnoredAuthors": ["ugurcancaykara@users.noreply.github.com"],
-  "platformAutomerge": true,
   "packageRules": [
     {
-      "description": "Automerge minor and patch updates",
+      "description": "Wait 3 days before proposing minor and patch updates",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      "automerge": true,
-      "automergeType": "pr",
       "minimumReleaseAge": "3 days"
     },
     {
-      "description": "Require manual approval for major updates",
+      "description": "Label major updates",
       "matchUpdateTypes": ["major"],
-      "automerge": false,
       "labels": ["major-update", "dependencies"]
     },
     {
@@ -29,13 +26,18 @@
       "matchManagers": ["github-actions"],
       "groupName": "GitHub Actions",
       "labels": ["github-actions", "dependencies"],
-      "automerge": true,
       "minimumReleaseAge": "7 days"
     },
     {
       "description": "Pin GitHub Actions to commit SHA for security",
       "matchManagers": ["github-actions"],
       "pinDigests": true
+    },
+    {
+      "description": "Composite actions from this repository are pinned to one of its own commits and bumped by hand when they change",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["kubeadapt/public-actions"],
+      "enabled": false
     }
   ],
   "labels": ["renovate", "dependencies"],
