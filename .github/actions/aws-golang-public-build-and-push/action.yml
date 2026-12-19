@@ -78,7 +78,7 @@ runs:
         owner: ${{ github.repository_owner }}
 
     - name: Setup Go ${{ inputs.go_version }}
-      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
       with:
         go-version: ${{ inputs.go_version }}
         cache: false
@@ -93,7 +93,7 @@ runs:
     - name: Login to Amazon ECR Public
       if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
       id: login-ecr-public
-      uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2
+      uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2
       with:
         registry-type: public
 
@@ -107,7 +107,7 @@ runs:
     - name: Login to Amazon ECR Private
       if: github.ref == 'refs/heads/dev'
       id: login-ecr-private
-      uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2
+      uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2
       with:
         registry-type: private
 
